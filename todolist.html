@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <style>
+        li {
+            cursor: pointer;
+            margin: 6px 0;
+        }
+        button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" placeholder="Add task" id="task" required>
+    <button onclick="addTask()">Add Task</button>
+
+    <ol id="task-list"></ol>
+
+    <script>
+        const list = document.getElementById("task-list");
+        const input = document.getElementById("task");
+
+        function addTask() {
+            const taskText = input.value.trim();
+            if (taskText === "") return;
+
+            const listItem = document.createElement("li");
+
+            // span for task text 
+            const textSpan = document.createElement("span");
+            textSpan.textContent = taskText;
+
+            // toggle <del> on click
+            textSpan.onclick = function () {
+                if (this.style.textDecoration === "line-through") {
+                    this.style.textDecoration = "none";
+                } else {
+                    this.style.textDecoration = "line-through";
+                }
+            };
+
+            // delete button
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "DELETE";
+            deleteBtn.onclick = function () {
+                list.removeChild(listItem);
+            };
+
+            listItem.appendChild(textSpan);
+            listItem.appendChild(deleteBtn);
+            list.appendChild(listItem);
+
+            input.value = ""; // clear input
+        }
+    </script>
+
+</body>
+</html>
